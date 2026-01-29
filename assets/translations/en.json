@@ -1,0 +1,303 @@
+{
+  "app": {
+    "title": "Aara Service"
+  },
+  "services": {
+    "title": "Our Services",
+    "none_found": "No services found",
+    "none_available": "No services available.",
+    "choose": "Choose Your Service",
+    "select_info": "Select multiple if needed. Tap to select/deselect.",
+    "selected_count": "{} Service(s) Selected",
+    "select_one_prompt": "Please go back and select at least one service",
+    "customize": "Customize Services",
+    "select_variants": "Select variants and add-ons for your services",
+    "select_size_type": "Select Size/Type",
+    "additional_options": "Additional Options",
+    "service_total": "Service Total:",
+    "select_variant_options": "Select variant and options",
+    "select_options": "Select options",
+    "select_first": "Please select a service first.",
+    "details": {
+      "title": "Service Details"
+    },
+    "customize_if_available": "Customize your services (if available)",
+    "no_additional_options": "No additional options available for this service.",
+    "standard": "Standard"
+  },
+  "wizard": {
+    "steps": {
+      "1": "1. Choose Service",
+      "2": "2. Service Details",
+      "3": "3. Location",
+      "4": "4. Appointment",
+      "5": "5. Customer Info",
+      "6": "6. Price Review",
+      "7": "7. Payment"
+    },
+    "step_not_found": "Step not found"
+  },
+  "button": {
+    "back": "Back",
+    "next": "Next",
+    "review": "Review",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "add_to_booking": "Add to Booking"
+  },
+  "error": {
+    "": "Error",
+    "provide_name_phone": "Please provide your name and phone number in the customer info step",
+    "login_required": "Please log in to complete your booking. Guest checkout is not available.",
+    "cannot_connect": "Cannot connect to server.\n\nPlease check:\n• Your internet connection\n• Server is running at {}",
+    "timeout": "Request timed out. Please try again.",
+    "network": "Network error. Please check your internet connection and try again.",
+    "unexpected": "An unexpected error occurred: {}",
+    "loading_services": "Error loading services",
+    "failed_load_booking": "Failed to load booking: {}",
+    "reschedule_failed": "Failed to reschedule booking: {}",
+    "booking_failed": "We couldn't complete your booking right now. Please try again in a moment.",
+    "server_busy": "Our server is currently busy. Please wait a moment and try again.",
+    "invalid_data": "Some information seems incorrect. Please review your booking details and try again.",
+    "service_unavailable": "This service is temporarily unavailable. Please try selecting a different service or time slot.",
+    "payment_failed": "Payment could not be processed. Please check your payment details and try again.",
+    "session_expired": "Your session has expired. Please log in again to continue.",
+    "no_internet": "No internet connection. Please check your connection and try again.",
+    "server_error": "Something went wrong on our end. Our team has been notified. Please try again later.",
+    "validation_error": "Please check all required fields and try again.",
+    "booking_conflict": "This time slot is no longer available. Please select a different time.",
+    "invalid_coupon": "This coupon code is invalid or has expired.",
+    "max_bookings_reached": "You have reached the maximum number of active bookings. Please complete or cancel an existing booking first."
+  },
+  "retry": "Retry",
+  "booking": {
+    "clicked": "Booking {} clicked",
+    "book_now": "Book Now",
+    "confirm": "Confirm Booking",
+    "confirmed": "Booking Confirmed!",
+    "number": "Booking Number",
+    "terms": "By confirming, you agree to our terms and conditions",
+    "confirmation_sent": "We've sent you a confirmation via WhatsApp and email.",
+    "contact_soon": "Our team will contact you shortly to confirm the details.",
+    "summary": "Booking Summary",
+    "enter_number": "Please enter a booking number",
+    "rescheduled_success": "Booking rescheduled successfully",
+    "dashboard_title": "Booking Dashboard",
+    "find_title": "Find your booking",
+    "find_hint": "Enter your booking number to view, cancel or reschedule.",
+    "number_label": "Booking Number",
+    "get_details": "Get Booking Details",
+    "upcoming_title": "Your upcoming bookings",
+    "past_title": "Your past bookings",
+    "id_label": "Booking",
+    "name_label": "Name",
+    "date_label": "Date",
+    "status_label": "Status",
+    "payment_label": "Payment",
+    "total_label": "Total",
+    "cancel_booking": "Cancel Booking",
+    "reschedule": "Reschedule",
+    "reservation_cancelled": "Booking cancelled successfully."
+  },
+  "total": "Total: {}",
+  "price": "Price: {}",
+  "total_amount": "Total Amount",
+  "not_selected": "Not selected",
+  "duration": {
+    "add_minutes": "+{} min",
+    "minutes": "{} minutes",
+    "hours": "{} hour",
+    "hours_minutes": "{} hour {} min"
+  },
+  "appointment": {
+    "title": "Appointment",
+    "prompt": "When would you like us to visit?",
+    "preferred_date": "Preferred Date",
+    "select_date": "Select Date",
+    "preferred_time": "Preferred Time Slot",
+    "select_date_prompt": "Please select a date to continue"
+  },
+  "timeslot": {
+    "morning": "Morning",
+    "mid_day": "Mid-day",
+    "evening": "Evening"
+  },
+  "location": {
+    "title": "Location",
+    "prompt": "Where should our team perform the service?",
+    "service_address": "Service Address",
+    "address_label": "Address",
+    "address_hint": "Full street address, apartment/suite",
+    "access_details": "Access Details",
+    "floor_label": "Floor/Access",
+    "floor_hint": "e.g., 2nd floor, elevator access",
+    "parking_title": "Parking Available",
+    "parking_prompt": "Is parking available at the service location?",
+    "access_tip": "Clear access instructions help our team serve you better!"
+  },
+  "frequency": {
+    "one_time": "One-time",
+    "weekly": "Weekly",
+    "monthly": "Monthly"
+  },
+  "customer": {
+    "title": "Customer Info",
+    "prompt": "How can we reach you?",
+    "full_name": {
+      "title": "Full Name",
+      "label": "Your Name",
+      "hint": "John Doe"
+    },
+    "phone": {
+      "title": "Phone (WhatsApp)",
+      "label": "Phone Number",
+      "hint": "+49 123 456 7890",
+      "whatsapp_note": "We'll use this for WhatsApp updates"
+    },
+    "email": {
+      "title": "Email",
+      "label": "Email Address",
+      "hint": "john@example.com",
+      "note": "For booking confirmation and invoices"
+    },
+    "privacy_note": "Your information is secure and will only be used for this booking"
+  },
+  "validation": {
+    "enter_name": "Please enter your name",
+    "name_min_length": "Name must be at least 2 characters",
+    "enter_phone": "Please enter your phone number",
+    "invalid_phone": "Please enter a valid phone number",
+    "invalid_email": "Please enter a valid email",
+    "enter_email": "Please enter your email",
+    "enter_address": "Please enter your address",
+    "enter_password": "Please enter a password",
+    "password_min_length": "Password must be at least 6 characters",
+    "confirm_password": "Please confirm your password"
+  },
+  "review": {
+    "title": "Price Review",
+    "subtitle": "Review your booking details",
+    "selected_services": "Selected Services",
+    "price_breakdown": "Price Breakdown"
+  },
+  "plus_option": "+ {}",
+  "payment": {
+    "title": "Payment Method",
+    "subtitle": "Choose how you'd like to pay",
+    "select_method": "Select Payment Method",
+    "method": {
+      "cash": {
+        "label": "Cash",
+        "description": "Pay with cash when service is provided"
+      },
+      "online": {
+        "label": "Online Payment",
+        "description": "Send your PayPal transfer after booking — we verify it manually"
+      },
+      "paypal": {
+        "label": "PayPal",
+        "description": "Pay securely with PayPal"
+      }
+    },
+    "details_title": "Payment Details",
+    "transaction_id": "Transaction ID",
+    "total_amount": "Total Amount",
+    "subtotal": "Subtotal",
+    "travel_fee": "Travel Fee",
+    "payer_email": "Payer Email",
+    "addons": "Add-ons",
+    "method_label": "Payment Method",
+    "you_will_pay": "You will pay via {}",
+    "status": "Payment Status",
+    "paypal_checkout_title": "PayPal Checkout",
+    "paypal_amount_due": "{} {} will be charged on PayPal",
+    "paypal_secure_note": "Please complete the secure PayPal window to finalize your booking.",
+    "paypal_launch_failed": "Could not open PayPal checkout. Please try again.",
+    "paypal_cancelled": "PayPal checkout was cancelled. You can try again or cancel the booking.",
+    "paypal_link_missing": "PayPal approval link is unavailable right now. Please try again later.",
+    "paypal_manual_message": "Complete the PayPal window and return once it shows success. Amount: {} {}.",
+    "paypal_authorized": "I've Authorized the Payment",
+    "try_again": "Try Again",
+    "cancel_booking_action": "Cancel Booking"
+  },
+  "auth": {
+    "user_not_found": "User not found. Please log in again.",
+    "create_account": "Create Account",
+    "join": "Join Aara Service",
+    "create_account_subtitle": "Create an account to manage your bookings",
+    "password_label": "Password",
+    "password_hint": "At least 6 characters",
+    "confirm_password_label": "Confirm Password",
+    "confirm_password_hint": "Re-enter your password",
+    "passwords_mismatch": "Passwords do not match",
+    "register_success": "Account created successfully! Please login to continue.",
+    "register_failed": "Registration failed. Please try again.",
+    "already_have_account": "Already have an account?",
+    "login": "Login",
+    "welcome_back": "Welcome back!",
+    "email_label": "Email",
+    "email_hint": "john@example.com",
+    "login_failed_click_continue": "Login failed. Click \"Continue without account\" to proceed.",
+    "or": "OR",
+    "dont_have_account_prompt": "Don't have an account? ",
+    "register": "Register",
+    "remember_me": "Remember Me",
+    "invalid_credentials": "Invalid email or password. Please try again.",
+    "not_customer_account": "This account is not registered as a customer.",
+    "customer_profile_missing": "Customer profile not found. Please contact support."
+  },
+  "coupon": {
+    "title": "Coupon Code",
+    "enter": "Enter coupon code",
+    "hint": "SAVE10"
+  },
+  "logout": {
+    "title": "Logout",
+    "confirm": "Are you sure you want to logout?",
+    "action": "Logout"
+  },
+  "profile": {
+    "title": "Profile",
+    "full_name": "Full Name",
+    "email_address": "Email Address",
+    "user_id": "User ID",
+    "app_info": "App Information",
+    "version": "Version",
+    "app_name": "App Name"
+  },
+  "not_available": "Not available",
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {}!",
+    "ready": "Ready to book a service?",
+    "quick_actions": "Quick Actions",
+    "new_booking": "New Booking",
+    "my_bookings": "My Bookings",
+    "about_title": "About Aara Service",
+    "about_text": "Book professional cleaning services with ease. Select your preferred service, choose a time slot, and we'll take care of the rest."
+  },
+  "select_time_slot": "Select Time Slot",
+  "language": {
+    "title": "Language",
+    "current": "Current: {}",
+    "english": "English",
+    "german": "Deutsch"
+  },
+  "optional": "Optional",
+  "label": {
+    "required_marker": "*",
+    "date": "Date",
+    "time": "Time",
+    "frequency": "Frequency",
+    "name": "Name",
+    "phone": "Phone",
+    "address": "Address",
+    "floor": "Floor/Access",
+    "parking": "Parking",
+    "total": "Total:",
+    "total_price": "Total Price"
+  },
+  "yes": "Yes",
+  "no": "No",
+  "user": "User"
+}

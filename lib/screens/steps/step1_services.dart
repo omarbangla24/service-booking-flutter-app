@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:provider/provider.dart';
 import '../../models/booking_models.dart';
 import '../../providers/currency_provider.dart';
@@ -33,15 +33,12 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
     _categorizedServices.clear();
 
     final data = widget.servicesData;
-    print('Step1: Parsing services data, type: ${data.runtimeType}');
 
     // Handle if data is a List containing a single Map (wrapped by parent)
     if (data is List && data.length == 1 && data.first is Map) {
-      print('Step1: Unwrapping single Map from List');
       final unwrapped = data.first as Map;
       unwrapped.forEach((key, value) {
         if (value is List) {
-          print('Step1: Found category "$key" with ${value.length} services');
           List<Service> services = value
               .map((s) => Service.fromJson(s as Map<String, dynamic>))
               .toList();
@@ -53,12 +50,8 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
 
     if (data is Map) {
       // Direct map from API: {"Category": [List of services]}
-      print('Step1: Data is Map with keys: ${data.keys}');
       data.forEach((key, value) {
         if (key != 'data' && value is List) {
-          print(
-            'Step1: Processing category "$key" with ${value.length} services',
-          );
           List<Service> services = value
               .map((s) => Service.fromJson(s as Map<String, dynamic>))
               .toList();
@@ -66,12 +59,9 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
         }
       });
     } else if (data is List) {
-      print('Step1: Data is List with ${data.length} items');
-
       if (data.isNotEmpty) {
         if (data.first is Map && data.first.containsKey('services')) {
           // Docs structure: [{category: "...", services: [...]}]
-          print('Step1: List contains category objects');
           for (var item in data) {
             String catName = item['category'] ?? 'Others';
             if (item['services'] is List) {
@@ -83,7 +73,6 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
           }
         } else {
           // Flat list of services
-          print('Step1: Flat list of services');
           for (var item in data) {
             Service s = Service.fromJson(item as Map<String, dynamic>);
             if (!_categorizedServices.containsKey(s.category)) {
@@ -94,11 +83,6 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
         }
       }
     }
-
-    print('Step1: Parsed ${_categorizedServices.length} categories');
-    _categorizedServices.forEach((key, value) {
-      print('  - $key: ${value.length} services');
-    });
   }
 
   void _toggleService(Service service) {
@@ -137,7 +121,7 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
   @override
   Widget build(BuildContext context) {
     if (_categorizedServices.isEmpty) {
-      return const Center(child: Text("No services available."));
+      return Center(child: Text(tr('services.none_available')));
     }
 
     return Column(
@@ -146,12 +130,12 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
           child: ListView(
             padding: const EdgeInsets.all(16.0),
             children: [
-              const Text(
-                "Choose Your Service",
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              Text(
+                tr('services.choose'),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const Text("Select multiple if needed. Tap to select/deselect."),
+              Text(tr('services.select_info')),
               const SizedBox(height: 16),
               ..._categorizedServices.entries.map((entry) {
                 return Column(
@@ -185,7 +169,9 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
                               : BorderSide.none,
                         ),
                         color: isSelected
-                            ? Theme.of(context).primaryColor.withOpacity(0.05)
+                            ? Theme.of(
+                                context,
+                              ).primaryColor.withAlpha((0.05 * 255).round())
                             : null,
                         margin: const EdgeInsets.only(bottom: 12),
                         child: InkWell(
@@ -209,9 +195,8 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
                                         width: 80,
                                         height: 80,
                                         decoration: BoxDecoration(
-                                          color: Theme.of(
-                                            context,
-                                          ).primaryColor.withOpacity(0.05),
+                                          color: Theme.of(context).primaryColor
+                                              .withAlpha((0.05 * 255).round()),
                                           borderRadius: BorderRadius.circular(
                                             8,
                                           ),
@@ -236,9 +221,8 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
                                       width: 80,
                                       height: 80,
                                       decoration: BoxDecoration(
-                                        color: Theme.of(
-                                          context,
-                                        ).primaryColor.withOpacity(0.1),
+                                        color: Theme.of(context).primaryColor
+                                            .withAlpha((0.1 * 255).round()),
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Icon(
@@ -381,7 +365,7 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withAlpha((0.1 * 255).round()),
                   blurRadius: 8,
                   offset: const Offset(0, -2),
                 ),
@@ -397,7 +381,7 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          '${widget.bookingDraft.selectedServices.length} Service${widget.bookingDraft.selectedServices.length > 1 ? 's' : ''} Selected',
+                          tr('services.selected_count', args: [widget.bookingDraft.selectedServices.length.toString()]),
                           style: TextStyle(
                             fontSize: 14,
                             color: Colors.grey[600],
@@ -405,13 +389,13 @@ class _Step1ServiceSelectionState extends State<Step1ServiceSelection> {
                         ),
                         const SizedBox(height: 4),
                         Consumer<CurrencyProvider>(
-                          builder: (context, currency, _) => Text(
-                            'Total: ${currency.formatPrice(widget.bookingDraft.totalEstimate)}',
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
+                            builder: (context, currency, _) => Text(
+                              tr('total', args: [currency.formatPrice(widget.bookingDraft.totalEstimate)]),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
                         ),
                       ],
                     ),

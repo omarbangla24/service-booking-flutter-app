@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../services/api_service.dart';
 import '../../services/auth_storage.dart';
-import '../booking_wizard.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -42,7 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (_passwordController.text != _confirmPasswordController.text) {
       setState(() {
-        _errorMessage = 'Passwords do not match';
+        _errorMessage = tr('auth.passwords_mismatch');
       });
       return;
     }
@@ -62,8 +62,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
         address: _addressController.text.trim(),
       );
 
-      print('Registration successful: User ID ${data['user_id']}');
-      
       // Save user IDs for later use
       if (data['user_id'] != null) {
         await AuthStorage.saveUserId(data['user_id']);
@@ -73,21 +71,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
       }
       await AuthStorage.saveUserEmail(_emailController.text.trim());
       await AuthStorage.saveUserName(_nameController.text.trim());
-      
+
       setState(() {
-        _successMessage = 'Account created successfully! Please login to continue.';
+        _successMessage = tr('auth.register_success');
         _isLoading = false;
       });
-      
+
       await Future.delayed(const Duration(seconds: 2));
-      
+
       if (mounted) {
         Navigator.of(context).pop(); // Go back to login screen
       }
     } catch (e) {
-      print('Registration error: $e');
       setState(() {
-        _errorMessage = 'Registration failed. Please try again.';
+        _errorMessage = tr('auth.register_failed');
         _isLoading = false;
       });
     }
@@ -97,7 +94,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Create Account'),
+        title: Text(tr('auth.create_account')),
         backgroundColor: Theme.of(context).primaryColor,
         foregroundColor: Colors.white,
       ),
@@ -110,37 +107,38 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // Header
-                Icon(
-                  Icons.person_add,
-                  size: 64,
-                  color: Theme.of(context).primaryColor,
+                Image.asset(
+                  'assets/images/logo.png',
+                  width: 80,
+                  height: 80,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(
+                      Icons.person_add,
+                      size: 64,
+                      color: Theme.of(context).primaryColor,
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Join Aara Service',
+                Text(
+                  tr('auth.join'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Create an account to manage your bookings',
+                  tr('auth.create_account_subtitle'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                 ),
                 const SizedBox(height: 32),
 
                 // Full Name
                 TextFormField(
                   controller: _nameController,
-                  decoration: InputDecoration(
-                    labelText: 'Full Name *',
-                    hintText: 'John Doe',
+                    decoration: InputDecoration(
+                    labelText: tr('customer.full_name.label') + ' *',
+                    hintText: tr('customer.full_name.hint'),
                     prefixIcon: const Icon(Icons.person),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -148,10 +146,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your name';
+                      return tr('validation.enter_name');
                     }
                     if (value.trim().length < 2) {
-                      return 'Name must be at least 2 characters';
+                      return tr('validation.name_min_length');
                     }
                     return null;
                   },
@@ -161,9 +159,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // Phone Number
                 TextFormField(
                   controller: _phoneController,
-                  decoration: InputDecoration(
-                    labelText: 'Phone Number *',
-                    hintText: '+49 123 456 7890',
+                    decoration: InputDecoration(
+                    labelText: tr('customer.phone.label') + ' *',
+                    hintText: tr('customer.phone.hint'),
                     prefixIcon: const Icon(Icons.phone),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -172,10 +170,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   keyboardType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your phone number';
+                      return tr('validation.enter_phone');
                     }
                     if (value.trim().length < 8) {
-                      return 'Please enter a valid phone number';
+                      return tr('validation.invalid_phone');
                     }
                     return null;
                   },
@@ -185,9 +183,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // Email
                 TextFormField(
                   controller: _emailController,
-                  decoration: InputDecoration(
-                    labelText: 'Email *',
-                    hintText: 'john@example.com',
+                    decoration: InputDecoration(
+                    labelText: tr('customer.email.label') + ' *',
+                    hintText: tr('customer.email.hint'),
                     prefixIcon: const Icon(Icons.email),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -196,10 +194,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
+                      return tr('validation.invalid_email');
                     }
                     if (!value.contains('@') || !value.contains('.')) {
-                      return 'Please enter a valid email';
+                      return tr('validation.invalid_email');
                     }
                     return null;
                   },
@@ -209,9 +207,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 // Address
                 TextFormField(
                   controller: _addressController,
-                  decoration: InputDecoration(
-                    labelText: 'Address *',
-                    hintText: 'Dhaka, Bangladesh',
+                    decoration: InputDecoration(
+                    labelText: tr('label.address') + ' *',
+                    hintText: 'Germany',
                     prefixIcon: const Icon(Icons.location_on),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -219,10 +217,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your address';
+                      return tr('validation.enter_address');
                     }
                     if (value.trim().length < 3) {
-                      return 'Address must be at least 3 characters';
+                      return tr('validation.enter_address');
                     }
                     return null;
                   },
@@ -233,9 +231,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
-                  decoration: InputDecoration(
-                    labelText: 'Password *',
-                    hintText: 'At least 6 characters',
+                    decoration: InputDecoration(
+                    labelText: tr('auth.password_label') + ' *',
+                    hintText: tr('auth.password_hint'),
                     prefixIcon: const Icon(Icons.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -255,10 +253,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please enter a password';
+                      return tr('validation.enter_password');
                     }
                     if (value.length < 6) {
-                      return 'Password must be at least 6 characters';
+                      return tr('validation.password_min_length');
                     }
                     return null;
                   },
@@ -269,9 +267,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _confirmPasswordController,
                   obscureText: _obscureConfirmPassword,
-                  decoration: InputDecoration(
-                    labelText: 'Confirm Password *',
-                    hintText: 'Re-enter your password',
+                    decoration: InputDecoration(
+                    labelText: tr('auth.confirm_password_label') + ' *',
+                    hintText: tr('auth.confirm_password_hint'),
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -291,7 +289,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Please confirm your password';
+                      return tr('validation.confirm_password');
                     }
                     return null;
                   },
@@ -304,10 +302,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     padding: const EdgeInsets.all(12),
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.1),
+                      color: Colors.red.withAlpha((0.1 * 255).round()),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: Colors.red.withOpacity(0.3),
+                        color: Colors.red.withAlpha((0.3 * 255).round()),
                       ),
                     ),
                     child: Row(
@@ -330,10 +328,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     padding: const EdgeInsets.all(12),
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: Colors.green.withOpacity(0.1),
+                      color: Colors.green.withAlpha((0.1 * 255).round()),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: Colors.green.withOpacity(0.3),
+                        color: Colors.green.withAlpha((0.3 * 255).round()),
                       ),
                     ),
                     child: Row(
@@ -371,13 +369,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               strokeWidth: 2,
                             ),
                           )
-                        : const Text(
-                            'Create Account',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                                    : Text(
+                                        tr('auth.create_account'),
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -387,15 +385,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Already have an account?',
+                      tr('auth.already_have_account'),
                       style: TextStyle(color: Colors.grey[600]),
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      child: const Text(
-                        'Login',
+                      child: Text(
+                        tr('auth.login'),
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),

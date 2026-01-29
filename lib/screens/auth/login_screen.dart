@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../services/api_service.dart';
+import '../../services/auth_storage.dart';
 import 'register_screen.dart';
-import '../booking_wizard.dart';
+import '../dashboard_screen.dart';
+import '../debug/api_debug_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,7 +19,37 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _rememberMe = false;
   String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedCredentials();
+  }
+
+  Future<void> _loadSavedCredentials() async {
+    final rememberMe = await AuthStorage.getRememberMe();
+    if (rememberMe) {
+      final email = await AuthStorage.getSavedEmail();
+      final password = await AuthStorage.getSavedPassword();
+      if (mounted) {
+        setState(() {
+          _rememberMe = true;
+          if (email != null) _emailController.text = email;
+          if (password != null) _passwordController.text = password;
+        });
+      }
+    }
+  }
+
+  Future<void> _changeLanguage(String localeCode) async {
+    await AuthStorage.saveLocale(localeCode);
+    if (!mounted) return;
+    await context.setLocale(Locale(localeCode));
+    if (!mounted) return;
+    setState(() {});
+  }
 
   @override
   void dispose() {
@@ -36,36 +69,79 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      final data = await ApiService.login(
+      await ApiService.login(
         email: _emailController.text.trim(),
         password: _passwordController.text,
       );
 
-      print('Login successful: ${data['token']}');
-      
-      if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const BookingWizard()),
+      // Save credentials if Remember Me is checked
+      await AuthStorage.saveRememberMe(_rememberMe);
+      if (_rememberMe) {
+        await AuthStorage.saveCredentials(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
         );
+      } else {
+        await AuthStorage.clearCredentials();
       }
+
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+      );
     } catch (e) {
+      // Print error for debugging
       print('Login error: $e');
+      
+      if (!mounted) return;
       setState(() {
-        _errorMessage = 'Login failed. Click "Continue without account" to proceed.';
+        // Show detailed error message for debugging
+        String errorMsg = e.toString();
+        
+        // Extract meaningful error message
+        if (errorMsg.contains('credentials are incorrect')) {
+          _errorMessage = tr('auth.invalid_credentials');
+        } else if (errorMsg.contains('not registered as a customer')) {
+          _errorMessage = tr('auth.not_customer_account');
+        } else if (errorMsg.contains('Customer profile not found')) {
+          _errorMessage = tr('auth.customer_profile_missing');
+        } else if (errorMsg.contains('HandshakeException') || 
+                   errorMsg.contains('CERTIFICATE_VERIFY_FAILED')) {
+          _errorMessage = 'SSL Error: Please check server certificate';
+        } else if (errorMsg.contains('SocketException') || 
+                   errorMsg.contains('Failed host lookup')) {
+          _errorMessage = 'Network Error: Cannot connect to server';
+        } else {
+          // Show full error for debugging
+          _errorMessage = 'Error: $errorMsg';
+        }
+        
         _isLoading = false;
       });
     }
   }
 
-  void _skipLogin() {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const BookingWizard()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    final currentLocale = context.locale.languageCode;
+
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.bug_report, color: Colors.white),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ApiDebugScreen()),
+              );
+            },
+            tooltip: 'API Debug',
+          ),
+        ],
+      ),
+      extendBodyBehindAppBar: true,
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -73,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
             end: Alignment.bottomCenter,
             colors: [
               Theme.of(context).primaryColor,
-              Theme.of(context).primaryColor.withOpacity(0.7),
+              Theme.of(context).primaryColor.withAlpha((0.7 * 255).round()),
             ],
           ),
         ),
@@ -94,36 +170,58 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Logo/Title
-                        Icon(
-                          Icons.cleaning_services,
-                          size: 64,
-                          color: Theme.of(context).primaryColor,
+                        Image.asset(
+                          'assets/images/logo.png',
+                          width: 100,
+                          height: 100,
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.cleaning_services,
+                            size: 64,
+                            color: Theme.of(context).primaryColor,
+                          ),
                         ),
                         const SizedBox(height: 16),
-                        const Text(
-                          'Aara Service',
-                          style: TextStyle(
+                        Text(
+                          tr('app.title'),
+                          style: const TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Welcome back!',
+                          tr('auth.welcome_back'),
                           style: TextStyle(
                             fontSize: 16,
                             color: Colors.grey[600],
                           ),
                         ),
+                        const SizedBox(height: 24),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _LanguageButton(
+                                label: tr('language.english'),
+                                isSelected: currentLocale == 'en',
+                                onTap: () => _changeLanguage('en'),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _LanguageButton(
+                                label: tr('language.german'),
+                                isSelected: currentLocale == 'de',
+                                onTap: () => _changeLanguage('de'),
+                              ),
+                            ),
+                          ],
+                        ),
                         const SizedBox(height: 32),
-
-                        // Email
                         TextFormField(
                           controller: _emailController,
                           decoration: InputDecoration(
-                            labelText: 'Email',
-                            hintText: 'john@example.com',
+                            labelText: tr('auth.email_label'),
+                            hintText: tr('auth.email_hint'),
                             prefixIcon: const Icon(Icons.email),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -132,23 +230,21 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return 'Please enter your email';
+                              return tr('validation.enter_email');
                             }
                             if (!value.contains('@') || !value.contains('.')) {
-                              return 'Please enter a valid email';
+                              return tr('validation.invalid_email');
                             }
                             return null;
                           },
                         ),
                         const SizedBox(height: 16),
-
-                        // Password
                         TextFormField(
                           controller: _passwordController,
                           obscureText: _obscurePassword,
                           decoration: InputDecoration(
-                            labelText: 'Password',
-                            hintText: 'Enter your password',
+                            labelText: tr('auth.password_label'),
+                            hintText: tr('auth.password_hint'),
                             prefixIcon: const Icon(Icons.lock),
                             suffixIcon: IconButton(
                               icon: Icon(
@@ -168,23 +264,51 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
+                              return tr('validation.enter_password');
                             }
                             return null;
                           },
                         ),
-                        const SizedBox(height: 24),
-
-                        // Error Message
+                        const SizedBox(height: 16),
+                        // Remember Me Checkbox
+                        Row(
+                          children: [
+                            Checkbox(
+                              value: _rememberMe,
+                              onChanged: (value) {
+                                setState(() {
+                                  _rememberMe = value ?? false;
+                                });
+                              },
+                            ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    _rememberMe = !_rememberMe;
+                                  });
+                                },
+                                child: Text(
+                                  tr('auth.remember_me'),
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey[700],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
                         if (_errorMessage != null)
                           Container(
                             padding: const EdgeInsets.all(12),
                             margin: const EdgeInsets.only(bottom: 16),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.1),
+                              color: Colors.red.withAlpha((0.1 * 255).round()),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: Colors.red.withOpacity(0.3),
+                                color: Colors.red.withAlpha((0.3 * 255).round()),
                               ),
                             ),
                             child: Row(
@@ -200,8 +324,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                           ),
-
-                        // Login Button
                         SizedBox(
                           width: double.infinity,
                           height: 50,
@@ -223,46 +345,49 @@ class _LoginScreenState extends State<LoginScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Text(
-                                    'Login',
-                                    style: TextStyle(
+                                : Text(
+                                    tr('auth.login'),
+                                    style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
                           ),
                         ),
-                        const SizedBox(height: 12),
-
-                        // Skip Login (More Prominent)
-                        OutlinedButton(
-                          onPressed: _skipLogin,
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: Theme.of(context).primaryColor,
-                              width: 2,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                          ),
-                          child: const Text(
-                            'Continue without account',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-
-                        // Register Link
+                        const SizedBox(height: 24),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Divider(
+                                color: Colors.grey[400],
+                                thickness: 1,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(
+                                tr('auth.or'),
+                                style: TextStyle(
+                                  color: Colors.grey[600],
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Divider(
+                                color: Colors.grey[400],
+                                thickness: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 24),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(
-                              'Don\'t have an account?',
+                              tr('auth.dont_have_account_prompt'),
                               style: TextStyle(color: Colors.grey[600]),
                             ),
                             TextButton(
@@ -273,9 +398,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                 );
                               },
-                              child: const Text(
-                                'Register',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                              child: Text(
+                                tr('auth.register'),
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
                             ),
                           ],
@@ -287,6 +412,44 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageButton extends StatelessWidget {
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  const _LanguageButton({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        backgroundColor:
+            isSelected ? Theme.of(context).primaryColor.withAlpha(40) : null,
+        side: BorderSide(
+          color: isSelected
+              ? Theme.of(context).primaryColor
+              : Colors.grey.withAlpha(150),
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: isSelected
+              ? Theme.of(context).primaryColor
+              : Colors.grey[700],
         ),
       ),
     );

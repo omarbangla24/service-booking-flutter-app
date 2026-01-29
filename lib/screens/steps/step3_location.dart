@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../models/booking_models.dart';
 
 class Step3Location extends StatefulWidget {
@@ -47,14 +48,14 @@ class _Step3LocationState extends State<Step3Location> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Location',
+          Text(
+            tr('location.title'),
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          const Text('Where should we provide the service?'),
+          Text(tr('location.prompt')),
           const SizedBox(height: 24),
-          
+
           // Service Address
           Card(
             child: Padding(
@@ -64,10 +65,13 @@ class _Step3LocationState extends State<Step3Location> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.location_on, color: Theme.of(context).primaryColor),
+                      Icon(
+                        Icons.location_on,
+                        color: Theme.of(context).primaryColor,
+                      ),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Service Address',
+                      Text(
+                        tr('location.service_address'),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -78,16 +82,16 @@ class _Step3LocationState extends State<Step3Location> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _addressController,
-                    decoration: const InputDecoration(
-                      labelText: 'Full Address *',
-                      hintText: 'Street, City, Postal Code',
+                    decoration: InputDecoration(
+                        labelText: tr('location.address_label'),
+                        hintText: tr('location.address_hint'),
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.home),
                     ),
                     maxLines: 3,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your address';
+                        return tr('validation.enter_address');
                       }
                       return null;
                     },
@@ -98,7 +102,7 @@ class _Step3LocationState extends State<Step3Location> {
             ),
           ),
           const SizedBox(height: 16),
-          
+
           // Floor Level / Access Instructions
           Card(
             child: Padding(
@@ -110,8 +114,8 @@ class _Step3LocationState extends State<Step3Location> {
                     children: [
                       Icon(Icons.stairs, color: Theme.of(context).primaryColor),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Access Details',
+                      Text(
+                        tr('location.access_details'),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -122,9 +126,9 @@ class _Step3LocationState extends State<Step3Location> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _floorController,
-                    decoration: const InputDecoration(
-                      labelText: 'Floor Level / Access Instructions',
-                      hintText: 'e.g., 3rd Floor, Building B, Door Code: 1234',
+                    decoration: InputDecoration(
+                        labelText: tr('location.floor_label'),
+                        hintText: tr('location.floor_hint'),
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.info_outline),
                     ),
@@ -136,7 +140,7 @@ class _Step3LocationState extends State<Step3Location> {
             ),
           ),
           const SizedBox(height: 16),
-          
+
           // Parking Available
           Card(
             child: Padding(
@@ -146,10 +150,13 @@ class _Step3LocationState extends State<Step3Location> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.local_parking, color: Theme.of(context).primaryColor),
+                      Icon(
+                        Icons.local_parking,
+                        color: Theme.of(context).primaryColor,
+                      ),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Parking Information',
+                      Text(
+                        tr('location.parking_title'),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -158,68 +165,56 @@ class _Step3LocationState extends State<Step3Location> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Is parking available nearby?',
+                  Text(
+                    tr('location.parking_prompt'),
                     style: TextStyle(fontSize: 14),
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: RadioListTile<String>(
-                          title: const Text('Yes'),
-                          value: 'Yes',
-                          groupValue: widget.bookingDraft.parkingAvailable,
-                          onChanged: (value) {
-                            setState(() {
-                              widget.bookingDraft.parkingAvailable = value!;
-                              _updateDraft();
-                            });
-                          },
-                          activeColor: Theme.of(context).primaryColor,
-                        ),
-                      ),
-                      Expanded(
-                        child: RadioListTile<String>(
-                          title: const Text('No'),
-                          value: 'No',
-                          groupValue: widget.bookingDraft.parkingAvailable,
-                          onChanged: (value) {
-                            setState(() {
-                              widget.bookingDraft.parkingAvailable = value!;
-                              _updateDraft();
-                            });
-                          },
-                          activeColor: Theme.of(context).primaryColor,
-                        ),
-                      ),
+                  SegmentedButton<String>(
+                    segments: [
+                      ButtonSegment<String>(value: 'Yes', label: Text(tr('yes'))),
+                      ButtonSegment<String>(value: 'No', label: Text(tr('no'))),
                     ],
+                    selected: widget.bookingDraft.parkingAvailable.isNotEmpty
+                        ? <String>{widget.bookingDraft.parkingAvailable}
+                        : <String>{},
+                    emptySelectionAllowed: true,
+                    onSelectionChanged: (selection) {
+                      setState(() {
+                        widget.bookingDraft.parkingAvailable = selection.isEmpty
+                            ? ''
+                            : selection.first;
+                        _updateDraft();
+                      });
+                    },
                   ),
                 ],
               ),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Helpful tip
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withAlpha((0.1 * 255).round()),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.blue.withOpacity(0.3)),
+              border: Border.all(
+                color: Colors.blue.withAlpha((0.3 * 255).round()),
+              ),
             ),
-            child: Row(
+                child: Row(
               children: [
                 Icon(Icons.tips_and_updates, color: Colors.blue[700]),
                 const SizedBox(width: 12),
-                const Expanded(
-                  child: Text(
-                    'Clear access instructions help our team serve you better!',
-                    style: TextStyle(fontSize: 13),
-                  ),
-                ),
+                    Expanded(
+                      child: Text(
+                        tr('location.access_tip'),
+                        style: TextStyle(fontSize: 13),
+                      ),
+                    ),
               ],
             ),
           ),
@@ -227,7 +222,7 @@ class _Step3LocationState extends State<Step3Location> {
       ),
     );
   }
-  
+
   bool validate() {
     return _formKey.currentState?.validate() ?? false;
   }

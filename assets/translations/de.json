@@ -1,0 +1,303 @@
+{
+  "app": {
+    "title": "Aara Service"
+  },
+  "services": {
+    "title": "Unsere Dienstleistungen",
+    "none_found": "Keine Dienstleistungen gefunden",
+    "none_available": "Keine Dienstleistungen verfügbar.",
+    "choose": "Wählen Sie Ihren Dienst",
+    "select_info": "Mehrfachauswahl möglich. Tippen zum Auswählen/Deselektieren.",
+    "selected_count": "{} Dienst(e) ausgewählt",
+    "select_one_prompt": "Bitte gehen Sie zurück und wählen Sie mindestens einen Dienst aus",
+    "customize": "Dienste anpassen",
+    "select_variants": "Wählen Sie Varianten und Zusatzleistungen für Ihre Dienste",
+    "select_size_type": "Größe/Typ auswählen",
+    "additional_options": "Zusätzliche Optionen",
+    "service_total": "Gesamtpreis Dienst:",
+    "select_variant_options": "Variante und Optionen wählen",
+    "select_options": "Optionen wählen",
+    "select_first": "Bitte wählen Sie zunächst einen Dienst aus.",
+    "details": {
+      "title": "Dienstdetails"
+    },
+    "customize_if_available": "Passen Sie Ihre Dienste an (falls verfügbar)",
+    "no_additional_options": "Für diesen Dienst sind keine zusätzlichen Optionen verfügbar.",
+    "standard": "Standard"
+  },
+  "wizard": {
+    "steps": {
+      "1": "1. Dienst wählen",
+      "2": "2. Dienstdetails",
+      "3": "3. Ort",
+      "4": "4. Termin",
+      "5": "5. Kundeninfo",
+      "6": "6. Preisübersicht",
+      "7": "7. Zahlung"
+    },
+    "step_not_found": "Schritt nicht gefunden"
+  },
+  "button": {
+    "back": "Zurück",
+    "next": "Weiter",
+    "review": "Überprüfen",
+    "cancel": "Abbrechen",
+    "ok": "OK",
+    "add_to_booking": "Zur Buchung hinzufügen"
+  },
+  "error": {
+    "": "Fehler",
+    "provide_name_phone": "Bitte geben Sie Ihren Namen und Ihre Telefonnummer im Kundeninfo-Schritt an",
+    "login_required": "Bitte melden Sie sich an, um Ihre Buchung abzuschließen. Gast-Checkout ist nicht verfügbar.",
+    "cannot_connect": "Verbindung zum Server nicht möglich.\n\nBitte prüfen Sie:\n• Ihre Internetverbindung\n• Der Server läuft unter {}",
+    "timeout": "Zeitüberschreitung der Anfrage. Bitte versuchen Sie es erneut.",
+    "network": "Netzwerkfehler. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "unexpected": "Ein unerwarteter Fehler ist aufgetreten: {}",
+    "loading_services": "Fehler beim Laden der Dienste",
+    "failed_load_booking": "Fehler beim Laden der Buchung: {}",
+    "reschedule_failed": "Fehler beim Verschieben der Buchung: {}",
+    "booking_failed": "Wir konnten Ihre Buchung derzeit nicht abschließen. Bitte versuchen Sie es in einem Moment erneut.",
+    "server_busy": "Unser Server ist derzeit ausgelastet. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+    "invalid_data": "Einige Informationen scheinen nicht korrekt zu sein. Bitte überprüfen Sie Ihre Buchungsdetails und versuchen Sie es erneut.",
+    "service_unavailable": "Dieser Service ist vorübergehend nicht verfügbar. Bitte versuchen Sie, einen anderen Service oder Zeitraum auszuwählen.",
+    "payment_failed": "Die Zahlung konnte nicht verarbeitet werden. Bitte überprüfen Sie Ihre Zahlungsdetails und versuchen Sie es erneut.",
+    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um fortzufahren.",
+    "no_internet": "Keine Internetverbindung. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "server_error": "Auf unserer Seite ist etwas schief gelaufen. Unser Team wurde benachrichtigt. Bitte versuchen Sie es später erneut.",
+    "validation_error": "Bitte überprüfen Sie alle erforderlichen Felder und versuchen Sie es erneut.",
+    "booking_conflict": "Dieser Zeitraum ist nicht mehr verfügbar. Bitte wählen Sie eine andere Zeit.",
+    "invalid_coupon": "Dieser Gutscheincode ist ungültig oder abgelaufen.",
+    "max_bookings_reached": "Sie haben die maximale Anzahl aktiver Buchungen erreicht. Bitte schließen Sie eine bestehende Buchung ab oder stornieren Sie sie zuerst."
+  },
+  "retry": "Erneut versuchen",
+  "booking": {
+    "clicked": "Buchung {} angeklickt",
+    "book_now": "Jetzt buchen",
+    "confirm": "Buchung bestätigen",
+    "confirmed": "Buchung bestätigt!",
+    "number": "Buchungsnummer",
+    "terms": "Mit der Bestätigung stimmen Sie unseren AGB zu",
+    "confirmation_sent": "Wir haben Ihnen eine Bestätigung per WhatsApp und E-Mail gesendet.",
+    "contact_soon": "Unser Team wird Sie in Kürze kontaktieren, um die Details zu bestätigen.",
+    "summary": "Buchungsübersicht",
+    "enter_number": "Bitte geben Sie eine Buchungsnummer ein",
+    "rescheduled_success": "Buchung erfolgreich verschoben",
+    "dashboard_title": "Buchungsübersicht",
+    "find_title": "Finden Sie Ihre Buchung",
+    "find_hint": "Geben Sie Ihre Buchungsnummer ein, um anzuzeigen, zu stornieren oder neu zu planen.",
+    "number_label": "Buchungsnummer",
+    "get_details": "Buchungsdetails abrufen",
+    "upcoming_title": "Ihre bevorstehenden Buchungen",
+    "past_title": "Ihre vergangenen Buchungen",
+    "id_label": "Buchung",
+    "name_label": "Name",
+    "date_label": "Datum",
+    "status_label": "Status",
+    "payment_label": "Zahlung",
+    "total_label": "Gesamt",
+    "cancel_booking": "Buchung stornieren",
+    "reschedule": "Verschieben",
+    "reservation_cancelled": "Buchung wurde erfolgreich storniert."
+  },
+  "total": "Gesamt: {}",
+  "price": "Preis: {}",
+  "total_amount": "Gesamtbetrag",
+  "not_selected": "Nicht ausgewählt",
+  "duration": {
+    "add_minutes": "+{} Min",
+    "minutes": "{} Minuten",
+    "hours": "{} Stunde",
+    "hours_minutes": "{} Std {} Min"
+  },
+  "appointment": {
+    "title": "Termin",
+    "prompt": "Wann möchten Sie, dass wir kommen?",
+    "preferred_date": "Bevorzugtes Datum",
+    "select_date": "Datum wählen",
+    "preferred_time": "Bevorzugte Uhrzeit",
+    "select_date_prompt": "Bitte wählen Sie ein Datum, um fortzufahren"
+  },
+  "timeslot": {
+    "morning": "Morgen",
+    "mid_day": "Mittag",
+    "evening": "Abend"
+  },
+  "location": {
+    "title": "Ort",
+    "prompt": "Wo soll unser Team den Service durchführen?",
+    "service_address": "Service-Adresse",
+    "address_label": "Adresse",
+    "address_hint": "Vollständige Straße, Wohnung/Etage",
+    "access_details": "Zugangsdetails",
+    "floor_label": "Etage/Zugang",
+    "floor_hint": "z.B. 2. Etage, Aufzug vorhanden",
+    "parking_title": "Parkplatz verfügbar",
+    "parking_prompt": "Ist am Serviceort ein Parkplatz verfügbar?",
+    "access_tip": "Klare Zugangsdetails helfen unserem Team, Sie besser zu bedienen!"
+  },
+  "frequency": {
+    "one_time": "Einmalig",
+    "weekly": "Wöchentlich",
+    "monthly": "Monatlich"
+  },
+  "customer": {
+    "title": "Kundeninfo",
+    "prompt": "Wie können wir Sie erreichen?",
+    "full_name": {
+      "title": "Vollständiger Name",
+      "label": "Ihr Name",
+      "hint": "Max Mustermann"
+    },
+    "phone": {
+      "title": "Telefon (WhatsApp)",
+      "label": "Telefonnummer",
+      "hint": "+49 123 456 7890",
+      "whatsapp_note": "Wir verwenden dies für WhatsApp-Updates"
+    },
+    "email": {
+      "title": "E-Mail",
+      "label": "E-Mail-Adresse",
+      "hint": "max@example.com",
+      "note": "Für Buchungsbestätigung und Rechnungen"
+    },
+    "privacy_note": "Ihre Informationen sind sicher und werden nur für diese Buchung verwendet"
+  },
+  "validation": {
+    "enter_name": "Bitte geben Sie Ihren Namen ein",
+    "name_min_length": "Der Name muss mindestens 2 Zeichen lang sein",
+    "enter_phone": "Bitte geben Sie Ihre Telefonnummer ein",
+    "invalid_phone": "Bitte geben Sie eine gültige Telefonnummer ein",
+    "invalid_email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "enter_address": "Bitte geben Sie Ihre Adresse ein",
+    "enter_email": "Bitte geben Sie Ihre E-Mail-Adresse ein",
+    "enter_password": "Bitte geben Sie ein Passwort ein",
+    "password_min_length": "Das Passwort muss mindestens 6 Zeichen lang sein",
+    "confirm_password": "Bitte bestätigen Sie Ihr Passwort"
+  },
+  "label": {
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "frequency": "Häufigkeit",
+    "name": "Name",
+    "phone": "Telefon",
+    "address": "Adresse",
+    "floor": "Etage/Zugang",
+    "parking": "Parken",
+    "required_marker": "*",
+    "total": "Gesamt:",
+    "total_price": "Gesamtpreis"
+  },
+  "review": {
+    "title": "Preisübersicht",
+    "subtitle": "Überprüfen Sie Ihre Buchungsdaten",
+    "selected_services": "Ausgewählte Dienste",
+    "price_breakdown": "Preisaufschlüsselung"
+  },
+  "plus_option": "+ {}",
+  "payment": {
+    "title": "Zahlungsmethode",
+    "subtitle": "Wählen Sie, wie Sie bezahlen möchten",
+    "select_method": "Zahlungsmethode auswählen",
+    "method": {
+      "cash": {
+        "label": "Bar",
+        "description": "Bezahlen Sie bar, wenn die Dienstleistung erbracht wird"
+      },
+      "online": {
+        "label": "Online-Zahlung",
+        "description": "Senden Sie nach der Buchung Ihre PayPal-Überweisung – wir prüfen sie manuell"
+      },
+      "paypal": {
+        "label": "PayPal",
+        "description": "Bezahlen Sie sicher mit PayPal"
+      }
+    },
+    "details_title": "Zahlungsdetails",
+    "transaction_id": "Transaktions-ID",
+    "total_amount": "Gesamtbetrag",
+    "subtotal": "Zwischensumme",
+    "travel_fee": "Fahrtkosten",
+    "payer_email": "E-Mail des Zahlenden",
+    "addons": "Zusatzleistungen",
+    "method_label": "Zahlungsmethode",
+    "you_will_pay": "Sie zahlen per {}",
+    "status": "Zahlungsstatus",
+    "paypal_checkout_title": "PayPal-Zahlung",
+    "paypal_amount_due": "{} {} werden über PayPal berechnet",
+    "paypal_secure_note": "Bitte schließen Sie das sichere PayPal-Fenster ab, um die Buchung abzuschließen.",
+    "paypal_launch_failed": "PayPal konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
+    "paypal_cancelled": "Die PayPal-Zahlung wurde abgebrochen. Sie können es erneut versuchen oder die Buchung stornieren.",
+    "paypal_link_missing": "PayPal-Freigabelink ist derzeit nicht verfügbar.",
+    "paypal_manual_message": "Schließen Sie das PayPal-Fenster ab und kehren Sie zurück, sobald es erfolgreich ist. Betrag: {} {}.",
+    "paypal_authorized": "Ich habe die Zahlung bestätigt",
+    "try_again": "Erneut versuchen",
+    "cancel_booking_action": "Buchung stornieren"
+  },
+  "auth": {
+    "user_not_found": "Benutzer nicht gefunden. Bitte erneut anmelden.",
+    "create_account": "Konto erstellen",
+    "join": "Treten Sie Aara Service bei",
+    "create_account_subtitle": "Erstellen Sie ein Konto, um Ihre Buchungen zu verwalten",
+    "password_label": "Passwort",
+    "password_hint": "Mindestens 6 Zeichen",
+    "confirm_password_label": "Passwort bestätigen",
+    "confirm_password_hint": "Geben Sie Ihr Passwort erneut ein",
+    "passwords_mismatch": "Passwörter stimmen nicht überein",
+    "register_success": "Konto erfolgreich erstellt! Bitte melden Sie sich an.",
+    "register_failed": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "already_have_account": "Sie haben bereits ein Konto?",
+    "login": "Anmelden",
+    "welcome_back": "Willkommen zurück!",
+    "email_label": "E-Mail",
+    "email_hint": "max@example.com",
+    "login_failed_click_continue": "Anmeldung fehlgeschlagen. Klicken Sie auf \"Ohne Konto fortfahren\", um fortzufahren.",
+    "or": "ODER",
+    "dont_have_account_prompt": "Sie haben noch kein Konto? ",
+    "register": "Registrieren",
+    "remember_me": "Angemeldet bleiben",
+    "invalid_credentials": "Ungültige E-Mail oder Passwort. Bitte versuchen Sie es erneut.",
+    "not_customer_account": "Dieses Konto ist nicht als Kunde registriert.",
+    "customer_profile_missing": "Kundenprofil nicht gefunden. Bitte kontaktieren Sie den Support."
+  },
+  "coupon": {
+    "title": "Gutschein-Code",
+    "enter": "Gutscheincode eingeben",
+    "hint": "SAVE10"
+  },
+  "logout": {
+    "title": "Abmelden",
+    "confirm": "Möchten Sie sich wirklich abmelden?",
+    "action": "Abmelden"
+  },
+  "profile": {
+    "title": "Profil",
+    "full_name": "Vollständiger Name",
+    "email_address": "E-Mail-Adresse",
+    "user_id": "Benutzer-ID",
+    "app_info": "App-Informationen",
+    "version": "Version",
+    "app_name": "App-Name"
+  },
+  "not_available": "Nicht verfügbar",
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Willkommen, {}!",
+    "ready": "Bereit, einen Dienst zu buchen?",
+    "quick_actions": "Schnellaktionen",
+    "new_booking": "Neue Buchung",
+    "my_bookings": "Meine Buchungen",
+    "about_title": "Über Aara Service",
+    "about_text": "Buchen Sie professionelle Reinigungsdienste mit Leichtigkeit. Wählen Sie Ihren bevorzugten Service, wählen Sie einen Zeitraum und wir kümmern uns um den Rest."
+  },
+  "select_time_slot": "Uhrzeit auswählen",
+  "language": {
+    "title": "Sprache",
+    "current": "Aktuell: {}",
+    "english": "Englisch",
+    "german": "Deutsch"
+  },
+  "optional": "Optional",
+  "yes": "Ja",
+  "no": "Nein",
+  "user": "Benutzer"
+}

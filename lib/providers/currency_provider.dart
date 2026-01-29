@@ -14,7 +14,7 @@ class CurrencyProvider extends ChangeNotifier {
   /// Fetch currency from API
   Future<void> fetchCurrency() async {
     if (_isLoading) return;
-    
+
     _isLoading = true;
     notifyListeners();
 
@@ -22,9 +22,7 @@ class CurrencyProvider extends ChangeNotifier {
       final data = await ApiService.getCurrency();
       _currency = data['currency'] ?? 'EUR';
       _currencySymbol = data['currency_symbol'] ?? 'EUR';
-      print('Currency loaded: $_currencySymbol');
     } catch (e) {
-      print('Error loading currency: $e');
       // Keep default values
     } finally {
       _isLoading = false;

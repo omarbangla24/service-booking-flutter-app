@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../../models/booking_models.dart';
 
 class Step5CustomerInfo extends StatefulWidget {
@@ -51,14 +52,16 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Customer Info',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          Text(
+            tr('customer.title'),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          const Text('How can we reach you?'),
-          const SizedBox(height: 24),
-          
+          Text(tr('customer.prompt')),
+          const SizedBox(height: 16),
+
+          const SizedBox(height: 16),
+
           // Full Name
           Card(
             child: Padding(
@@ -70,31 +73,31 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
                     children: [
                       Icon(Icons.person, color: Theme.of(context).primaryColor),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Full Name',
-                        style: TextStyle(
+                      Text(
+                        tr('customer.full_name.title'),
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Text(' *', style: TextStyle(color: Colors.red)),
+                      Text(tr('label.required_marker'), style: const TextStyle(color: Colors.red)),
                     ],
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Your Name',
-                      hintText: 'John Doe',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.person_outline),
+                    decoration: InputDecoration(
+                      labelText: tr('customer.full_name.label'),
+                      hintText: tr('customer.full_name.hint'),
+                      border: const OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.person_outline),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your name';
+                        return tr('validation.enter_name');
                       }
                       if (value.trim().length < 2) {
-                        return 'Name must be at least 2 characters';
+                        return tr('validation.name_min_length');
                       }
                       return null;
                     },
@@ -105,7 +108,7 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
             ),
           ),
           const SizedBox(height: 16),
-          
+
           // Phone
           Card(
             child: Padding(
@@ -117,32 +120,32 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
                     children: [
                       Icon(Icons.phone, color: Theme.of(context).primaryColor),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Phone (WhatsApp)',
-                        style: TextStyle(
+                      Text(
+                        tr('customer.phone.title'),
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Text(' *', style: TextStyle(color: Colors.red)),
+                      Text(tr('label.required_marker'), style: const TextStyle(color: Colors.red)),
                     ],
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _phoneController,
-                    decoration: const InputDecoration(
-                      labelText: 'Phone Number',
-                      hintText: '+49 123 456 7890',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.phone_android),
+                    decoration: InputDecoration(
+                      labelText: tr('customer.phone.label'),
+                      hintText: tr('customer.phone.hint'),
+                      border: const OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.phone_android),
                     ),
                     keyboardType: TextInputType.phone,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your phone number';
+                        return tr('validation.enter_phone');
                       }
                       if (value.trim().length < 8) {
-                        return 'Please enter a valid phone number';
+                        return tr('validation.invalid_phone');
                       }
                       return null;
                     },
@@ -150,7 +153,7 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'We\'ll use this for WhatsApp updates',
+                    tr('customer.phone.whatsapp_note'),
                     style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],
@@ -158,7 +161,7 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
             ),
           ),
           const SizedBox(height: 16),
-          
+
           // Email
           Card(
             child: Padding(
@@ -170,31 +173,34 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
                     children: [
                       Icon(Icons.email, color: Theme.of(context).primaryColor),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Email',
-                        style: TextStyle(
+                      Text(
+                        tr('customer.email.title'),
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(width: 4),
-                      Text('(optional)', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                      Text(
+                        tr('optional'),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _emailController,
-                    decoration: const InputDecoration(
-                      labelText: 'Email Address',
-                      hintText: 'john@example.com',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.email_outlined),
+                    decoration: InputDecoration(
+                      labelText: tr('customer.email.label'),
+                      hintText: tr('customer.email.hint'),
+                      border: const OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.email_outlined),
                     ),
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value != null && value.isNotEmpty) {
                         if (!value.contains('@') || !value.contains('.')) {
-                          return 'Please enter a valid email';
+                          return tr('validation.invalid_email');
                         }
                       }
                       return null;
@@ -203,32 +209,34 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'For booking confirmation and invoices',
+                    tr('customer.email.note'),
                     style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],
               ),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Privacy note
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.1),
+              color: Colors.green.withAlpha((0.1 * 255).round()),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.green.withOpacity(0.3)),
+              border: Border.all(
+                color: Colors.green.withAlpha((0.3 * 255).round()),
+              ),
             ),
             child: Row(
               children: [
                 Icon(Icons.lock, color: Colors.green[700]),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Your information is secure and will only be used for this booking',
-                    style: TextStyle(fontSize: 13),
+                    tr('customer.privacy_note'),
+                    style: const TextStyle(fontSize: 13),
                   ),
                 ),
               ],
@@ -238,7 +246,7 @@ class _Step5CustomerInfoState extends State<Step5CustomerInfo> {
       ),
     );
   }
-  
+
   bool validate() {
     return _formKey.currentState?.validate() ?? false;
   }

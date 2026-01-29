@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:intl/intl.dart';
 import '../../models/booking_models.dart';
 
@@ -19,7 +20,19 @@ class Step4Appointment extends StatefulWidget {
 class _Step4AppointmentState extends State<Step4Appointment> {
   final List<String> timeSlots = ['Morning', 'Mid-day', 'Evening'];
   final List<String> frequencies = ['One-time', 'Weekly', 'Monthly'];
-  
+
+  final Map<String, String> _timeSlotKeys = {
+    'Morning': 'morning',
+    'Mid-day': 'mid_day',
+    'Evening': 'evening',
+  };
+
+  final Map<String, String> _frequencyKeys = {
+    'One-time': 'one_time',
+    'Weekly': 'weekly',
+    'Monthly': 'monthly',
+  };
+
   final Map<String, String> timeSlotDetails = {
     'Morning': '08:00 - 12:00',
     'Mid-day': '12:00 - 16:00',
@@ -40,7 +53,9 @@ class _Step4AppointmentState extends State<Step4Appointment> {
   Future<void> _selectDate() async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: widget.bookingDraft.preferredDate ?? DateTime.now().add(const Duration(days: 1)),
+      initialDate:
+          widget.bookingDraft.preferredDate ??
+          DateTime.now().add(const Duration(days: 1)),
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(const Duration(days: 90)),
       builder: (context, child) {
@@ -70,14 +85,14 @@ class _Step4AppointmentState extends State<Step4Appointment> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text(
-          'Appointment',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        Text(
+          tr('appointment.title'),
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        const Text('When would you like us to visit?'),
+        Text(tr('appointment.prompt')),
         const SizedBox(height: 24),
-        
+
         // Preferred Date
         Card(
           child: Padding(
@@ -87,11 +102,14 @@ class _Step4AppointmentState extends State<Step4Appointment> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.calendar_today, color: Theme.of(context).primaryColor),
+                    Icon(
+                      Icons.calendar_today,
+                      color: Theme.of(context).primaryColor,
+                    ),
                     const SizedBox(width: 8),
-                    const Text(
-                      'Preferred Date',
-                      style: TextStyle(
+                    Text(
+                      tr('appointment.preferred_date'),
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -113,7 +131,7 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                         Text(
                           widget.bookingDraft.preferredDate != null
                               ? dateFormat.format(widget.bookingDraft.preferredDate!)
-                              : 'Select Date',
+                              : tr('appointment.select_date'),
                           style: TextStyle(
                             fontSize: 16,
                             color: widget.bookingDraft.preferredDate != null
@@ -134,7 +152,7 @@ class _Step4AppointmentState extends State<Step4Appointment> {
           ),
         ),
         const SizedBox(height: 16),
-        
+
         // Time Slot
         Card(
           child: Padding(
@@ -144,11 +162,14 @@ class _Step4AppointmentState extends State<Step4Appointment> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.access_time, color: Theme.of(context).primaryColor),
+                    Icon(
+                      Icons.access_time,
+                      color: Theme.of(context).primaryColor,
+                    ),
                     const SizedBox(width: 8),
-                    const Text(
-                      'Preferred Time Slot',
-                      style: TextStyle(
+                    Text(
+                      tr('appointment.preferred_time'),
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -157,11 +178,14 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                 ),
                 const SizedBox(height: 16),
                 ...timeSlots.map((slot) {
-                  final isSelected = widget.bookingDraft.preferredTimeSlot == slot;
+                  final isSelected =
+                      widget.bookingDraft.preferredTimeSlot == slot;
                   return Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     color: isSelected
-                        ? Theme.of(context).primaryColor.withOpacity(0.1)
+                        ? Theme.of(
+                            context,
+                          ).primaryColor.withAlpha((0.1 * 255).round())
                         : null,
                     child: InkWell(
                       onTap: () {
@@ -176,8 +200,12 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                         child: Row(
                           children: [
                             Icon(
-                              isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                              color: isSelected ? Theme.of(context).primaryColor : Colors.grey,
+                              isSelected
+                                  ? Icons.radio_button_checked
+                                  : Icons.radio_button_unchecked,
+                              color: isSelected
+                                  ? Theme.of(context).primaryColor
+                                  : Colors.grey,
                             ),
                             const SizedBox(width: 16),
                             Expanded(
@@ -185,7 +213,7 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    slot,
+                                    tr('timeslot.' + (_timeSlotKeys[slot] ?? slot.toLowerCase())),
                                     style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
@@ -212,7 +240,7 @@ class _Step4AppointmentState extends State<Step4Appointment> {
           ),
         ),
         const SizedBox(height: 16),
-        
+
         // Frequency
         Card(
           child: Padding(
@@ -239,7 +267,7 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                   children: frequencies.map((freq) {
                     final isSelected = widget.bookingDraft.frequency == freq;
                     return ChoiceChip(
-                      label: Text(freq),
+                      label: Text(tr('frequency.' + (_frequencyKeys[freq] ?? freq.toLowerCase()))),
                       selected: isSelected,
                       onSelected: (selected) {
                         setState(() {
@@ -247,10 +275,16 @@ class _Step4AppointmentState extends State<Step4Appointment> {
                           widget.onUpdate(widget.bookingDraft);
                         });
                       },
-                      selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                      selectedColor: Theme.of(
+                        context,
+                      ).primaryColor.withAlpha((0.2 * 255).round()),
                       labelStyle: TextStyle(
-                        color: isSelected ? Theme.of(context).primaryColor : Colors.black87,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        color: isSelected
+                            ? Theme.of(context).primaryColor
+                            : Colors.black87,
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.normal,
                       ),
                     );
                   }).toList(),
@@ -259,26 +293,28 @@ class _Step4AppointmentState extends State<Step4Appointment> {
             ),
           ),
         ),
-        
+
         const SizedBox(height: 24),
-        
+
         // Info note
         if (widget.bookingDraft.preferredDate == null)
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.1),
+              color: Colors.orange.withAlpha((0.1 * 255).round()),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.orange.withOpacity(0.3)),
+              border: Border.all(
+                color: Colors.orange.withAlpha((0.3 * 255).round()),
+              ),
             ),
-            child: Row(
+                child: Row(
               children: [
                 Icon(Icons.info, color: Colors.orange[700]),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Please select a date to continue',
-                    style: TextStyle(fontSize: 13),
+                    tr('appointment.select_date_prompt'),
+                    style: const TextStyle(fontSize: 13),
                   ),
                 ),
               ],
@@ -287,9 +323,9 @@ class _Step4AppointmentState extends State<Step4Appointment> {
       ],
     );
   }
-  
+
   bool validate() {
     return widget.bookingDraft.preferredDate != null &&
-           widget.bookingDraft.preferredTimeSlot.isNotEmpty;
+        widget.bookingDraft.preferredTimeSlot.isNotEmpty;
   }
 }

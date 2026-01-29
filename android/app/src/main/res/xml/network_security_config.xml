@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Production configuration with proper SSL validation -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <!-- Trust system certificates (including Let's Encrypt) -->
+            <certificates src="system" />
+            <!-- Also trust user-installed certificates for debugging -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Specific domain configuration for your API -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">checksiteisonline.com</domain>
+        <domain includeSubdomains="true">app.checksiteisonline.com</domain>
+        <trust-anchors>
+            <!-- Trust system certificates -->
+            <certificates src="system" />
+            <!-- Trust user certificates for development/testing -->
+            <certificates src="user" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

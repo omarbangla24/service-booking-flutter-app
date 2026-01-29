@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
 import '../models/booking_models.dart';
 import '../services/api_service.dart';
+import '../services/api_service.dart' as api;
+import '../services/auth_storage.dart';
+import '../screens/auth/login_screen.dart';
+import 'package:provider/provider.dart';
+import '../providers/settings_provider.dart';
 import 'steps/step1_services.dart';
 import 'steps/step2_options.dart';
 import 'steps/step3_location.dart';
@@ -8,6 +14,9 @@ import 'steps/step4_appointment.dart';
 import 'steps/step5_customer.dart';
 import 'steps/step6_review.dart';
 import 'steps/step7_payment.dart';
+import 'booking_management_screen.dart';
+import 'profile_screen.dart';
+import 'dashboard_screen.dart';
 
 class BookingWizard extends StatefulWidget {
   const BookingWizard({super.key});
@@ -26,28 +35,49 @@ class _BookingWizardState extends State<BookingWizard> {
   void initState() {
     super.initState();
     _servicesFuture = _fetchServices();
+    _loadUserData();
+  }
+
+  Future<void> _loadUserData() async {
+    // Auto-fill user data from storage
+    final name = await AuthStorage.getUserName();
+    final email = await AuthStorage.getUserEmail();
+    final phone = await AuthStorage.getUserPhone();
+    final address = await AuthStorage.getUserAddress();
+
+    if (mounted) {
+      setState(() {
+        if (name != null && name.isNotEmpty) {
+          _bookingDraft.fullName = name;
+        }
+        if (email != null && email.isNotEmpty) {
+          _bookingDraft.email = email;
+        }
+        if (phone != null && phone.isNotEmpty) {
+          _bookingDraft.phone = phone;
+        }
+        if (address != null && address.isNotEmpty) {
+          _bookingDraft.address = address;
+        }
+      });
+    }
   }
 
   Future<List<dynamic>> _fetchServices() async {
     try {
-      print('Fetching services using ApiService...');
-      
-      // Use ApiService which handles the API call properly
-      final data = await ApiService.getServices();
-      
-      print('Services loaded: ${data.length} items');
+      // Use booking services endpoint which includes options and detailed info
+      final data = await ApiService.getBookingServices();
       return data;
     } catch (e) {
-      print('Error in _fetchServices: $e');
       throw Exception('Error loading services: $e');
     }
   }
-  
+
   dynamic _getRawData(List<dynamic> snapshotData) {
-     if (snapshotData.length == 1 && snapshotData.first is Map) {
-       return snapshotData.first;
-     }
-     return snapshotData;
+    if (snapshotData.length == 1 && snapshotData.first is Map) {
+      return snapshotData.first;
+    }
+    return snapshotData;
   }
 
   bool _canProceedToNextStep() {
@@ -56,7 +86,7 @@ class _BookingWizardState extends State<BookingWizard> {
         return _bookingDraft.selectedServices.isNotEmpty;
       case 3:
         return _bookingDraft.preferredDate != null &&
-               _bookingDraft.preferredTimeSlot.isNotEmpty;
+            _bookingDraft.preferredTimeSlot.isNotEmpty;
       default:
         return true;
     }
@@ -68,7 +98,7 @@ class _BookingWizardState extends State<BookingWizard> {
       case 0:
         if (_bookingDraft.selectedServices.isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please select at least one service')),
+            SnackBar(content: Text(tr('services.select_one_prompt'))),
           );
           return;
         }
@@ -76,29 +106,30 @@ class _BookingWizardState extends State<BookingWizard> {
       case 2: // Location
         if (_bookingDraft.address.trim().isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please enter your address')),
+            SnackBar(content: Text(tr('validation.enter_address'))),
           );
           return;
         }
         break;
       case 3: // Appointment
         if (_bookingDraft.preferredDate == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please select a date')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(tr('appointment.select_date_prompt'))));
           return;
         }
         break;
       case 4: // Customer Info
-        if (_bookingDraft.fullName.trim().isEmpty || _bookingDraft.phone.trim().isEmpty) {
+        if (_bookingDraft.fullName.trim().isEmpty ||
+            _bookingDraft.phone.trim().isEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please fill in all required fields')),
+            SnackBar(content: Text(tr('error.provide_name_phone'))),
           );
           return;
         }
         break;
     }
-    
+
     if (_currentStep < 6) {
       setState(() => _currentStep++);
     }
@@ -107,41 +138,90 @@ class _BookingWizardState extends State<BookingWizard> {
   void _prevStep() {
     if (_currentStep > 0) {
       setState(() => _currentStep--);
+    } else {
+      // Go back to dashboard when on first step
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const DashboardScreen()),
+        (route) => false,
+      );
     }
   }
-  
+
   final List<String> _titles = [
-    "1. Choose Service",
-    "2. Service Details",
-    "3. Location",
-    "4. Appointment",
-    "5. Customer Info",
-    "6. Price Review",
-    "7. Payment"
+    tr('wizard.steps.1'),
+    tr('wizard.steps.2'),
+    tr('wizard.steps.3'),
+    tr('wizard.steps.4'),
+    tr('wizard.steps.5'),
+    tr('wizard.steps.6'),
+    tr('wizard.steps.7'),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final settings = Provider.of<SettingsProvider>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titles[_currentStep]),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        leading: _currentStep > 0 
-          ? IconButton(icon: const Icon(Icons.arrow_back), onPressed: _prevStep)
-          : null,
+        leading: _currentStep > 0
+            ? IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: _prevStep,
+              )
+            : null,
+        title: Row(
+          children: [
+            // Logo from API if available, otherwise local logo
+            if (settings.logoUrl != null && settings.logoUrl!.isNotEmpty)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: Image.network(
+                  settings.logoUrl!,
+                  height: 32,
+                  width: 32,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    'assets/images/logo.png',
+                    height: 32,
+                    width: 32,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              )
+            else
+              Image.asset(
+                'assets/images/logo.png',
+                height: 32,
+                width: 32,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.cleaning_services, size: 24),
+              ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                settings.companyName ?? _titles[_currentStep],
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
       body: FutureBuilder<List<dynamic>>(
         future: _servicesFuture,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting && _cachedServices.isEmpty) {
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              _cachedServices.isEmpty) {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-             return Center(child: Text("Error: ${snapshot.error}"));
+            return Center(child: Text(tr('error', args: [snapshot.error.toString()])));
           }
-          
+
           final servicesData = snapshot.data ?? _cachedServices;
-          
+
           return Column(
             children: [
               // Progress indicator
@@ -152,10 +232,94 @@ class _BookingWizardState extends State<BookingWizard> {
                   Theme.of(context).primaryColor,
                 ),
               ),
-              Expanded(
-                child: _buildStepContent(_getRawData(servicesData)),
+              Expanded(child: _buildStepContent(_getRawData(servicesData))),
+              // Step navigation (Back / Next)
+              _buildBottomBar(),
+              // Bottom navigation with Home / Dashboard / Booking Info icons
+              SafeArea(
+                top: false,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withAlpha((0.05 * 255).round()),
+                        blurRadius: 6,
+                        offset: const Offset(0, -2),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.home_outlined),
+                        onPressed: () {
+                          // Go back to Step 1 inside the wizard instead of popping route
+                          setState(() {
+                            _currentStep = 0;
+                          });
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.dashboard_outlined),
+                        onPressed: () {
+                          Navigator.of(context).pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (_) => const DashboardScreen(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.receipt_long_outlined),
+                        onPressed: () {
+                          // Booking info & actions (view / cancel / reschedule)
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const BookingManagementScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.person_outline),
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const ProfileScreen(),
+                            ),
+                          );
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.logout),
+                        onPressed: () async {
+                          final navigator = Navigator.of(context);
+                          try {
+                            await api.ApiService.logout();
+                          } catch (_) {
+                            // ignore errors, still clear local auth
+                          }
+                          await AuthStorage.clearAuth();
+                          if (!mounted) return;
+                          navigator.pushAndRemoveUntil(
+                            MaterialPageRoute(
+                              builder: (_) => const LoginScreen(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              if (_currentStep < 6) _buildBottomBar(),
             ],
           );
         },
@@ -202,18 +366,24 @@ class _BookingWizardState extends State<BookingWizard> {
           onUpdate: (d) => setState(() {}),
         );
       default:
-        return const Center(child: Text("Step not found"));
+        return Center(child: Text(tr('wizard.step_not_found')));
     }
   }
 
   Widget _buildBottomBar() {
+    // On the last step (Payment), hide this bar so the main
+    // "Confirm Booking" button in the payment step gets full focus.
+    if (_currentStep == 6) {
+      return const SizedBox.shrink();
+    }
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, -2),
           ),
@@ -230,7 +400,7 @@ class _BookingWizardState extends State<BookingWizard> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     side: BorderSide(color: Theme.of(context).primaryColor),
                   ),
-                  child: const Text('Back'),
+                  child: Text(tr('button.back')),
                 ),
               ),
             if (_currentStep > 0) const SizedBox(width: 16),
@@ -247,8 +417,11 @@ class _BookingWizardState extends State<BookingWizard> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      _currentStep < 6 ? 'Next' : 'Review',
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      _currentStep < 6 ? tr('button.next') : tr('button.review'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     const Icon(Icons.arrow_forward),
